@@ -1,0 +1,40 @@
+@baseUrl = https://localhost:7123
+
+### 1. Реєстрація корпоративного користувача (200 OK)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "admin@mycompany.com",
+  "password": "Password123!"
+}
+
+### 2. Реєстрація звичайного користувача (200 OK)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "user@gmail.com",
+  "password": "Password123!"
+}
+
+### 3. Тест валідації Identity: занадто слабкий пароль (400 Bad Request)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "weak@gmail.com",
+  "password": "123"
+}
+
+### 4. Тест дубліката Email (400 Bad Request)
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "email": "user@gmail.com",
+  "password": "Password123!"
+}
+
+### 5. Перевірка захисту /dashboard без авторизації (302 Redirect -> /login)
+GET {{baseUrl}}/dashboard
