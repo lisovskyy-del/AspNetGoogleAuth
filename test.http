@@ -1,4 +1,4 @@
-@baseUrl = https://localhost:7123
+@baseUrl = https://localhost:7256
 
 ### 1. Реєстрація корпоративного користувача (200 OK)
 POST {{baseUrl}}/register
